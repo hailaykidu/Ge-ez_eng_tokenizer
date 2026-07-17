@@ -5,6 +5,7 @@ tokenizer for Ge'ez-script languages (Amharic, Tigrinya, Tigre, Classical
 Ge'ez) plus English.
 
 Trained model: **[Hailay/geez-en-shared-tokenizer](https://huggingface.co/Hailay/geez-en-shared-tokenizer)** on the Hugging Face Hub.
+Try it in your browser: **[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)** — compares this tokenizer against GPT-family tokenizers (cl100k_base, o200k_base, gpt2, p50k_base) live, no install needed.
 
 ## Context
 
