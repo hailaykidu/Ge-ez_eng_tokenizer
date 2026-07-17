@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+01_collection/corpus_raw/
+01_collection/collector_full.log
+01_collection/collector.log
+02_cleaning/corpus_clean/
+02_cleaning/clean.log
+03_balancing/combined_sampled.txt
+04_validation/train_120k.log
+04_validation/hf_model_card.md
