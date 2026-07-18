@@ -5,7 +5,7 @@ tokenizer for Ge'ez-script languages (Amharic, Tigrinya, Tigre, Classical
 Ge'ez) plus English.
 
 Trained model: **[Hailay/geez-en-shared-tokenizer](https://huggingface.co/Hailay/geez-en-shared-tokenizer)** on the Hugging Face Hub.
-Try it in your browser: **[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)** — compares this tokenizer against GPT-family tokenizers (cl100k_base, o200k_base, gpt2, p50k_base) live, no install needed.
+Try it in your browser: **[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)** — see [Playground](#playground) below.
 
 ## Context
 
@@ -225,6 +225,57 @@ Full numbers: [`04_validation/report.md`](04_validation/report.md). Full
 source-by-source breakdown with licenses: [`SOURCES.md`](SOURCES.md).
 Trained model on the Hub:
 [Hailay/geez-en-shared-tokenizer](https://huggingface.co/Hailay/geez-en-shared-tokenizer).
+
+## Playground
+
+**[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)**
+(source: [`space/`](space/)) is a static, client-side-only HF Space — nothing
+is sent to a server. It runs the actual trained tokenizer via
+[Transformers.js](https://github.com/huggingface/transformers.js) (WASM in
+the browser) and compares it live against 8 standard tokenizers via
+[js-tiktoken](https://github.com/dqbd/tiktoken) and Hub-hosted
+`tokenizer.json` files:
+
+| Tokenizer | Loaded via |
+|---|---|
+| GPT-4 / GPT-3.5 (`cl100k_base`) | js-tiktoken |
+| GPT-4o (`o200k_base`) | js-tiktoken |
+| GPT-2 (`gpt2`) | js-tiktoken |
+| Codex / GPT-3 (`p50k_base`) | js-tiktoken |
+| Gemma | [`Xenova/gemma-tokenizer`](https://huggingface.co/Xenova/gemma-tokenizer) |
+| T5 | [`Xenova/t5-small`](https://huggingface.co/Xenova/t5-small) |
+| Mistral | [`Xenova/mistral-tokenizer-v3`](https://huggingface.co/Xenova/mistral-tokenizer-v3) |
+| LLaMA 3 | [`Xenova/llama3-tokenizer`](https://huggingface.co/Xenova/llama3-tokenizer) |
+| Grok-1 | [`Xenova/grok-1-tokenizer`](https://huggingface.co/Xenova/grok-1-tokenizer) |
+
+**Why the Xenova mirrors instead of the official repos:** most official repos
+(Llama, Mistral, Gemma) are gated on the Hub, which doesn't work for anonymous
+browser visitors fetching files with no auth token. `google-t5/t5-base`
+isn't gated but is also missing a `tokenizer_config.json` entirely and fails
+to load via `AutoTokenizer` — `Xenova/t5-small` has both required files.
+Every repo above was individually checked (ungated + has `tokenizer.json` +
+`tokenizer_config.json`) and test-loaded in a real headless browser before
+being wired in, not assumed to work from the model name alone.
+
+Features:
+- **Token count comparison bars** — all 9 tokenizers' counts for the same
+  input, side by side, updating live as you type.
+- **Detailed side-by-side view** — the Ge'ez tokenizer vs. one selected
+  standard tokenizer, with colored token chips.
+- **Text / Token IDs / Hide** display toggle for the detailed view (matches
+  [Xenova/the-tokenizer-playground](https://huggingface.co/spaces/Xenova/the-tokenizer-playground)'s
+  UX).
+- **`<unk>`-ratio warning.** Some standard tokenizers report a *lower* token
+  count on Ge'ez-script text not because they're efficient, but because they
+  can't represent it at all and collapse runs of untranslatable characters
+  into a handful of `<unk>` tokens. Concretely: T5 shows 8 tokens for a short
+  Amharic sentence where the Ge'ez tokenizer needs 9 — but 4 of those 8 are
+  literal `<unk>`. Reporting "8 tokens" without context would make T5 look
+  *better* than it is. The Playground checks each standard tokenizer's own
+  `unk_token_id` and shows a ⚠️ warning with the actual `<unk>` percentage
+  whenever it exceeds 20%, both in the comparison bars and the detailed view.
+  (This check doesn't apply to the tiktoken-based entries — byte-level BPE
+  has no `<unk>` concept, since it can always fall back to raw bytes.)
 
 ## Known Limitations
 
