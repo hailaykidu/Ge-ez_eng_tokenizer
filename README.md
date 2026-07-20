@@ -5,7 +5,7 @@ tokenizer for Ge'ez-script languages (Amharic, Tigrinya, Tigre, Classical
 Ge'ez) plus English.
 
 Trained model: **[Hailay/geez-en-shared-tokenizer](https://huggingface.co/Hailay/geez-en-shared-tokenizer)** on the Hugging Face Hub.
-Try it in your browser: **[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)** — see [Playground](#playground) below.
+Try it in your browser: **[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/movoc-tok-playground)** — see [Playground](#playground) below.
 
 ## Context
 
@@ -228,7 +228,7 @@ Trained model on the Hub:
 
 ## Playground
 
-**[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/geez-tokenizer-playground)**
+**[The Ge'ez Tokenizer Playground](https://huggingface.co/spaces/Hailay/movoc-tok-playground)**
 (source: [`space/`](space/)) is a static, client-side-only HF Space — nothing
 is sent to a server. It runs the actual trained tokenizer via
 [Transformers.js](https://github.com/huggingface/transformers.js) (WASM in
