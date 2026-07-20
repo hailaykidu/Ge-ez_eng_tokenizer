@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Ge'ez Tokenizer Playground</title>
+<meta name="description" content="Experiment with a specialized Ge'ez-script tokenizer and compare it with standard tokenizers, running locally in your browser." />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<main>
+  <header class="hero">
+    <h1>🔤 The Ge'ez Tokenizer Playground</h1>
+    <p class="subtitle">
+      Experiment with a specialized Ge'ez-script tokenizer (Amharic, Tigrinya,
+      Tigre, Ge'ez) and compare it with standard tokenizers from the GPT
+      family — everything below runs <strong>locally in your browser</strong>,
+      nothing is sent to a server.
+    </p>
+  </header>
+
+  <section class="examples" aria-label="Try an example">
+    <span class="examples-label">Try an example:</span>
+    <div class="example-buttons" id="example-buttons"></div>
+  </section>
+
+  <section class="input-section">
+    <label for="text-input" class="input-label">Type or paste text to tokenize</label>
+    <textarea id="text-input" rows="4" placeholder="Type Amharic, Tigrinya, Tigre, Ge'ez, or English text here…"></textarea>
+  </section>
+
+  <section class="comparison-section" aria-label="Token count comparison across tokenizers">
+    <h2 class="section-title">Token count comparison — same input, every tokenizer</h2>
+    <div class="comparison-bars" id="comparison-bars"></div>
+  </section>
+
+  <section class="compare-controls">
+    <label for="compare-select">Detailed view: compare Ge'ez tokenizer against</label>
+    <select id="compare-select">
+      <option value="cl100k_base">GPT-4 / GPT-3.5 (cl100k_base)</option>
+      <option value="o200k_base">GPT-4o (o200k_base)</option>
+      <option value="gpt2">GPT-2 (gpt2)</option>
+      <option value="p50k_base">Codex / GPT-3 (p50k_base)</option>
+      <option value="gemma">Gemma</option>
+      <option value="t5">T5</option>
+      <option value="mistral">Mistral</option>
+      <option value="llama3">LLaMA 3</option>
+      <option value="grok">Grok-1</option>
+    </select>
+
+    <fieldset class="display-mode" id="display-mode">
+      <legend>Show</legend>
+      <label><input type="radio" name="display-mode" value="text" checked /> Text</label>
+      <label><input type="radio" name="display-mode" value="ids" /> Token IDs</label>
+      <label><input type="radio" name="display-mode" value="hide" /> Hide</label>
+    </fieldset>
+  </section>
+
+  <section class="results" id="results">
+    <div class="result-panel" id="panel-geez">
+      <h2><img class="h2-logo" src="assets/github-avatar.jpg" alt="Hailay Kidu" /> Ge'ez Tokenizer <span class="badge">ours</span></h2>
+      <div class="stats" id="stats-geez">
+        <span class="stat"><span class="stat-label">TOKENS</span><strong id="count-geez">–</strong></span>
+        <span class="stat"><span class="stat-label">CHARACTERS</span><strong id="chars-geez">–</strong></span>
+      </div>
+      <div class="token-view" id="tokens-geez" aria-live="polite"></div>
+    </div>
+
+    <div class="result-panel" id="panel-standard">
+      <h2>🤖 Standard Tokenizer <span class="badge" id="standard-badge">cl100k_base</span></h2>
+      <div class="stats" id="stats-standard">
+        <span class="stat"><span class="stat-label">TOKENS</span><strong id="count-standard">–</strong></span>
+        <span class="stat"><span class="stat-label">CHARACTERS</span><strong id="chars-standard">–</strong></span>
+      </div>
+      <p class="unk-warning" id="unk-warning-standard" hidden></p>
+      <div class="token-view" id="tokens-standard" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <p class="loading-note" id="loading-note">Loading tokenizers… (the Ge'ez tokenizer is ~8MB, first load may take a few seconds)</p>
+
+  <section class="citation-section">
+    <button id="citation-toggle" class="citation-toggle" aria-expanded="false" aria-controls="citation-block">
+      Show BibTeX citation
+    </button>
+    <div id="citation-block" class="citation-block" hidden>
+      <p>If you find this tool helpful in your research or work, please consider citing our paper.</p>
+      <pre id="citation-text">@inproceedings{teklehaymanot-etal-2025-movoc,
+  title={MoVoC: Morphology-Aware Subword Construction for Ge'ez Script Languages},
+  author={Teklehaymanot, Hailay Kidu and Fazlija, Dren and Nejdl, Wolfgang},
+  booktitle={Findings of the Association for Computational Linguistics: EMNLP 2025},
+  year={2025}
+}</pre>
+      <button id="copy-citation" class="copy-button">Copy citation</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>
+      Model: <a href="https://huggingface.co/Hailay/geez-en-shared-tokenizer" target="_blank" rel="noopener">Hailay/geez-en-shared-tokenizer</a>
+      · Paper: <a href="https://arxiv.org/abs/2509.08812" target="_blank" rel="noopener">MoVoC (EMNLP Findings 2025)</a>
+      · Code: <a href="https://github.com/hailaykidu/MoVoC" target="_blank" rel="noopener">github.com/hailaykidu/MoVoC</a>
+    </p>
+  </footer>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
