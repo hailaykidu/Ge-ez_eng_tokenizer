@@ -1,4 +1,4 @@
-# GeezTokenizer
+# MoVoC_Tok
 
 A shared [SentencePiece](https://github.com/google/sentencepiece) **Unigram**
 tokenizer for Ge'ez-script languages (Amharic, Tigrinya, Tigre, Classical
